@@ -65,6 +65,7 @@ with open("SprawlingWarehouseInput.txt", "r", encoding="utf-8") as file:
 
 # Loopar igenom alla
 i = 1
+count = 0
 length = len(commands)
 while commands:
     print(f"Commando {i} utav {length}")
@@ -73,9 +74,15 @@ while commands:
     if len(command) == 3:
         numbers = change_all_numbers(*command, numbers)
     if len(command) == 5:
+        count += 1
         numbers = add_new_numbers(*command, numbers)
 
     i += 1
 
+    if count == 10:
+        break
+
+numbers.sort()
 print(numbers)
-print(len(numbers))
+print(f"Count - {count}")
+print(f"Length {len(numbers)}")
